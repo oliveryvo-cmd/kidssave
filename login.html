@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log In — KidsSave</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:linear-gradient(135deg,#fff5f5,#fff8f0,#f0fff4,#f0f4ff);min-height:100vh;font-family:'Segoe UI',Arial,sans-serif;display:flex;align-items:center;justify-content:center;}
+.card{background:#fff;border-radius:28px;padding:48px;width:100%;max-width:420px;margin:20px;box-shadow:0 20px 60px rgba(0,0,0,0.08);}
+.logo{font-size:2rem;font-weight:900;text-align:center;margin-bottom:4px;background:linear-gradient(135deg,#ff4757,#ffa502,#2ed573,#1e90ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.subtitle{text-align:center;color:#aaa;font-size:0.78rem;letter-spacing:2px;margin-bottom:32px;}
+.field{margin-bottom:16px;}
+.field label{display:block;font-size:0.72rem;font-weight:800;color:#aaa;letter-spacing:2px;margin-bottom:6px;}
+.field input{width:100%;padding:13px 16px;border:2px solid #eee;border-radius:12px;color:#111;font-size:0.9rem;outline:none;transition:border-color 0.2s;}
+.field input:focus{border-color:#ff4757;}
+.btn{width:100%;padding:14px;background:linear-gradient(135deg,#ff4757,#ff6b35);border:none;border-radius:50px;font-size:0.95rem;font-weight:900;color:#fff;cursor:pointer;margin-top:8px;box-shadow:0 8px 20px rgba(255,71,87,0.25);}
+.btn:disabled{opacity:0.5;}
+.link{text-align:center;margin-top:20px;font-size:0.75rem;color:#aaa;}
+.link a{color:#ff4757;text-decoration:none;font-weight:700;}
+.error{background:#fff0f0;border:1px solid #ffcdd2;border-radius:10px;padding:10px 14px;font-size:0.78rem;color:#e53935;margin-bottom:16px;display:none;}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">❤️ KidsSave</div>
+  <div class="subtitle">WELCOME BACK, LIFE-SAVER</div>
+  <div class="error" id="error"></div>
+  <div class="field"><label>USERNAME</label><input type="text" id="username" placeholder="Your username"/></div>
+  <div class="field"><label>PASSWORD</label><input type="password" id="password" placeholder="Your password"/></div>
+  <button class="btn" id="btn" onclick="login()">❤️ Log In</button>
+  <div class="link">New here? <a href="signup.html">Join KidsSave</a></div>
+</div>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+const app = initializeApp({apiKey:"AIzaSyBF8NZvpjz8blZi4LL-Q7n-Q3Je73mZ5mo",authDomain:"kid-stock-7a377.firebaseapp.com",projectId:"kid-stock-7a377",storageBucket:"kid-stock-7a377.firebasestorage.app",messagingSenderId:"153069846242",appId:"1:153069846242:web:bdae0c7bb120e9245228bb"});
+const auth = getAuth(app);
+window.login = async function() {
+  const username = document.getElementById('username').value.trim();
+  const password = document.getElementById('password').value;
+  const err = document.getElementById('error');
+  const btn = document.getElementById('btn');
+  err.style.display='none';
+  if(!username||!password){err.textContent='Fill in all fields!';err.style.display='block';return;}
+  btn.disabled=true;btn.textContent='Logging in...';
+  const fakeEmail=username.toLowerCase().replace(/[^a-z0-9]/g,'')+'@kidssave.app';
+  try{
+    await signInWithEmailAndPassword(auth,fakeEmail,password);
+    window.location.href='index.html';
+  }catch(e){
+    err.textContent='Wrong username or password!';err.style.display='block';
+    btn.disabled=false;btn.textContent='❤️ Log In';
+  }
+};
+</script>
+</body>
+</html>
